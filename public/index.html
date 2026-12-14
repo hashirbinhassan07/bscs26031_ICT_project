@@ -2,72 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF Chatbot</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
-    #chat { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
-    .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; }
-    .user { background: #d9ecff; text-align: right; }
-    .bot { background: #f0f0f0; }
-    #row { display: flex; gap: 8px; }
-    #input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Learning AI Chatbot</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h2>PDF Chatbot</h2>
-  <div id="chat"></div>
-  <div id="row">
-    <input id="input" placeholder="Ask a question about the PDF...">
-    <button id="send">Send</button>
+  <div class="app-shell">
+    <main class="chat-card" aria-label="AI Chatbot">
+      <!-- Top Header -->
+      <header class="chat-header">
+        <div class="brand">
+          <div class="brand-avatar" aria-hidden="true">AI</div>
+          <div class="brand-text">
+            <h1>Deep Learning Assistant</h1>
+            <p class="status-line">
+              <span class="status-dot" aria-hidden="true"></span>
+              Ready to answer your questions
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="theme-toggle-btn" class="header-btn" type="button" title="Switch light or dark theme" aria-label="Toggle dark theme">
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <span id="theme-label">Dark</span>
+          </button>
+          <button id="new-chat-btn" class="header-btn" type="button" title="Start a new conversation">
+            New Chat
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Message Area -->
+      <section id="chat-messages" class="chat-messages" aria-live="polite">
+        <div id="welcome-box" class="welcome-box">
+          <div class="welcome-badge">AI Study Companion</div>
+          <h2>What would you like to learn today?</h2>
+          <p>
+            Ask a question below, or pick one of these starter prompts to begin.
+          </p>
+          <div class="prompt-chips">
+            <button class="chip" type="button" data-prompt="What is backpropagation and why is it important?">
+              What is backpropagation?
+            </button>
+            <button class="chip" type="button" data-prompt="Explain how gradient descent works.">
+              Explain gradient descent
+            </button>
+            <button class="chip" type="button" data-prompt="What is the difference between overfitting and underfitting?">
+              Overfitting vs. underfitting
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Message Input Area -->
+      <form id="chat-form" class="chat-input-area">
+        <label for="message-input" class="sr-only">Type your message</label>
+        <textarea
+          id="message-input"
+          rows="1"
+          placeholder="Ask a question..."
+          autocomplete="off"
+          required
+        ></textarea>
+        <button id="send-btn" type="submit" aria-label="Send message">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </main>
   </div>
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("input");
-    const button = document.getElementById("send");
-
-    // One id per page load = one chat. Refreshing the page starts a new chat.
-    const sessionId = crypto.randomUUID();
-
-    function addMessage(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
-
-    async function send() {
-      const message = input.value.trim();
-      if (!message) return;
-
-      addMessage(message, "user");
-      input.value = "";
-      button.disabled = true;
-      const reply = addMessage("Thinking...", "bot");
-
-      try {
-        const response = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message, session_id: sessionId })
-        });
-        if (!response.ok) throw new Error("Server error " + response.status);
-        const data = await response.json();
-        reply.textContent = data.answer;
-      } catch (error) {
-        reply.textContent = "Error: " + error.message;
-      }
-
-      button.disabled = false;
-      input.focus();
-    }
-
-    button.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
