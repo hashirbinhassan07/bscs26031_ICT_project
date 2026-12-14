@@ -1,5 +1,7 @@
 log file:
 
+LAB 13:
+
 Task 1: Create your GitHub repository
 what i did:
 i opened my GitHub and created a repository also checked the readme file option
@@ -77,3 +79,7 @@ every time it gave an answer it was not supposed to answer i updated the guardra
 
 Task 11: Test again
 asked the chatbot some tricky questions after completely updating the guardrail prompt
+
+LAB 15:
+
+I downloaded the Antigravity extension in vscode and then gave It a prompt to make a nice clean frontend with a maroon with black/white colour theme and I also told it to not change the backend. I asked it to make separate files for css and js. I did not change anything myself as through this prompt the chatbot looked how I wanted it to look. Then I asked it a few questions and it gave correct answers after which I pushed these files to my GitHub repo. Then I deployed it on Vercal by added all the keys and tested my live sit however it did not work there.  
